@@ -57,6 +57,12 @@
         "ws": "^8.23.0",
         "@rstest/core": {
             "happy-dom": "$happy-dom"
+        },
+        "clang-format": {
+            "glob": "^14.0.6"
+        },
+        "stylus": {
+            "glob": "^14.0.6"
         }
     }
 }
