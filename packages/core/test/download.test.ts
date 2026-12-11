@@ -57,16 +57,10 @@ describe("download function", () => {
                         return anchorDownload;
                     },
                 });
-                Object.defineProperty(htmlEl.style, "visibility", {
-                    set(value: string) {
-                        anchorVisibility = value;
-                    },
-                    get() {
-                        return anchorVisibility;
-                    },
-                });
+                // happy-dom 21 serves style as a proxy that refuses defineProperty: read it when clicked.
                 el.click = () => {
                     clickCalled = true;
+                    anchorVisibility = htmlEl.style.visibility;
                     originalClick.call(el);
                 };
             }
@@ -109,12 +103,6 @@ describe("download function", () => {
             const el = originalCreateElement.call(document, tagName, _options);
             if (tagName === "a") {
                 const htmlEl = el as HTMLElement & { href: string; download: string };
-                Object.defineProperty(htmlEl.style, "visibility", {
-                    set() {},
-                    get() {
-                        return "hidden";
-                    },
-                });
                 el.click = () => {
                     throw new Error("click failed");
                 };
